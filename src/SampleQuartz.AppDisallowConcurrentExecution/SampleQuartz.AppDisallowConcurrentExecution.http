@@ -1,0 +1,6 @@
+@SampleQuartz.AppDisallowConcurrentExecution_HostAddress = http://localhost:5103
+
+GET {{SampleQuartz.AppDisallowConcurrentExecution_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

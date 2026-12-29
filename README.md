@@ -1,6 +1,6 @@
-# ghlearning-quartz-sample
+# sample-quartz
 
-[![GitHub Actions](https://github.com/gordon-hung/ghlearning-quartz-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-quartz-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-quartz-sample) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-quartz-sample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-quartz-sample)
+[![GitHub Actions](https://github.com/gordon-hung/sample-quartz/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-quartz/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-quartz) [![codecov](https://codecov.io/github/gordon-hung/sample-quartz/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-quartz)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -12,12 +12,12 @@ This repository contains one small ASP.NET Core app per Quartz.NET feature, host
 
 | Project | Demonstrates |
 |---|---|
-| `GHLearning.QuartzSample.AppSimpleSchedule` | Simple trigger that repeats every second |
-| `GHLearning.QuartzSample.AppCronSchedule` | Cron trigger |
-| `GHLearning.QuartzSample.AppDisallowConcurrentExecution` | `[DisallowConcurrentExecution]` to stop overlapping runs of the same job |
-| `GHLearning.QuartzSample.AppCrystalQuartz` | The CrystalQuartz web dashboard |
-| `GHLearning.QuartzSample.AppOpenTelemetry` | Tracing jobs with OpenTelemetry |
-| `GHLearning.QuartzSample.AppSentry` | Reporting job exceptions to Sentry |
+| `SampleQuartz.AppSimpleSchedule` | Simple trigger that repeats every second |
+| `SampleQuartz.AppCronSchedule` | Cron trigger |
+| `SampleQuartz.AppDisallowConcurrentExecution` | `[DisallowConcurrentExecution]` to stop overlapping runs of the same job |
+| `SampleQuartz.AppCrystalQuartz` | The CrystalQuartz web dashboard |
+| `SampleQuartz.AppOpenTelemetry` | Tracing jobs with OpenTelemetry |
+| `SampleQuartz.AppSentry` | Reporting job exceptions to Sentry |
 
 ## Features of Quartz.NET
 
@@ -82,7 +82,7 @@ Prerequisite: [.NET 11 SDK](https://dotnet.microsoft.com/download).
 ```bash
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.QuartzSample.AppCronSchedule
+dotnet run --project src/SampleQuartz.AppCronSchedule
 ```
 
 The tests need no external service: they inspect the configured schedules without starting the scheduler, and Seq, Sentry and the OpenTelemetry exporters are turned off.

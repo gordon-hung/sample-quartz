@@ -1,6 +1,0 @@
-@GHLearning.QuartzSample.AppSimpleSchedule_HostAddress = http://localhost:5005
-
-GET {{GHLearning.QuartzSample.AppSimpleSchedule_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

@@ -1,0 +1,6 @@
+@SampleQuartz.AppSimpleSchedule_HostAddress = http://localhost:5005
+
+GET {{SampleQuartz.AppSimpleSchedule_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

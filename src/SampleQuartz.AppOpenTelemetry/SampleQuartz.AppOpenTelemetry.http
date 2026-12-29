@@ -1,0 +1,6 @@
+@SampleQuartz.AppOpenTelemetry_HostAddress = http://localhost:5096
+
+GET {{SampleQuartz.AppOpenTelemetry_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

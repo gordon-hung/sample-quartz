@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-quartz-sample**.
+Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **sample-quartz**.
 
 ## Read the README first
 
@@ -15,18 +15,18 @@ The README explains what this sample demonstrates, how it is organised and how t
 
 ## Repository facts
 
-- GitHub: `gordon-hung/ghlearning-quartz-sample`
-- Solution: `GHLearning.QuartzSample.sln`
+- GitHub: `gordon-hung/sample-quartz`
+- Solution: `SampleQuartz.sln`
 - Target framework: .NET 11 (`net11.0`), defined once in `Directory.Build.props` together with `ImplicitUsings` and `Nullable`. Do not add `<TargetFramework>` to individual project files.
-- Root namespace: `GHLearning.*`. Keep namespaces aligned with project and folder names.
+- Root namespace: `SampleQuartz.*`. Keep namespaces aligned with project and folder names.
 - Projects:
-  - `src/GHLearning.QuartzSample.AppCronSchedule/GHLearning.QuartzSample.AppCronSchedule.csproj` (web)
-  - `src/GHLearning.QuartzSample.AppCrystalQuartz/GHLearning.QuartzSample.AppCrystalQuartz.csproj` (web)
-  - `src/GHLearning.QuartzSample.AppDisallowConcurrentExecution/GHLearning.QuartzSample.AppDisallowConcurrentExecution.csproj` (web)
-  - `src/GHLearning.QuartzSample.AppOpenTelemetry/GHLearning.QuartzSample.AppOpenTelemetry.csproj` (web)
-  - `src/GHLearning.QuartzSample.AppSentry/GHLearning.QuartzSample.AppSentry.csproj` (web)
-  - `src/GHLearning.QuartzSample.AppSimpleSchedule/GHLearning.QuartzSample.AppSimpleSchedule.csproj` (web)
-  - `tests/GHLearning.QuartzSample.AppTests/GHLearning.QuartzSample.AppTests.csproj` (tests)
+  - `src/SampleQuartz.AppCronSchedule/SampleQuartz.AppCronSchedule.csproj` (web)
+  - `src/SampleQuartz.AppCrystalQuartz/SampleQuartz.AppCrystalQuartz.csproj` (web)
+  - `src/SampleQuartz.AppDisallowConcurrentExecution/SampleQuartz.AppDisallowConcurrentExecution.csproj` (web)
+  - `src/SampleQuartz.AppOpenTelemetry/SampleQuartz.AppOpenTelemetry.csproj` (web)
+  - `src/SampleQuartz.AppSentry/SampleQuartz.AppSentry.csproj` (web)
+  - `src/SampleQuartz.AppSimpleSchedule/SampleQuartz.AppSimpleSchedule.csproj` (web)
+  - `tests/SampleQuartz.AppTests/SampleQuartz.AppTests.csproj` (tests)
 
 ## Build and test
 
