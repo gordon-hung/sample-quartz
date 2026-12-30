@@ -1,6 +1,6 @@
 # sample-quartz
 
-[![GitHub Actions](https://github.com/gordon-hung/sample-quartz/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-quartz/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-quartz) [![codecov](https://codecov.io/github/gordon-hung/sample-quartz/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-quartz)
+[![GitHub Actions](https://github.com/gordon-hung/sample-quartz/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-quartz/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/gordon-hung/sample-quartz) [![codecov](https://codecov.io/github/gordon-hung/sample-quartz/graph/badge.svg)](https://codecov.io/github/gordon-hung/sample-quartz)
 
 [English](README.md) | **繁體中文**
 
