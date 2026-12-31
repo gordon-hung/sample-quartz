@@ -12,7 +12,7 @@ public class PerMinuteCronJobHandler(
 		try
 		{
 			logger.LogInformation("由Quartz排程發送，時間:{dateAt}，Nameof:{nameof}", timeProvider.GetUtcNow(), nameof(PerMinuteCronJobHandler));
-			await Task.Delay(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+			await Task.Delay(TimeSpan.FromSeconds(5), context.CancellationToken).ConfigureAwait(false);
 			SentrySdk.CaptureCheckIn("second-cron", CheckInStatus.Ok, checkInId);
 		}
 		catch

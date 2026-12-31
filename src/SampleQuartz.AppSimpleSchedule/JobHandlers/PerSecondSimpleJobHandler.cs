@@ -9,6 +9,6 @@ public class PerSecondSimpleJobHandler(
 	public Task Execute(IJobExecutionContext context)
 	{
 		logger.LogInformation("由Quartz排程發送，時間:{dateAt}", timeProvider.GetUtcNow());
-		return Task.Delay(TimeSpan.FromSeconds(5));
+		return Task.Delay(TimeSpan.FromSeconds(5), context.CancellationToken);
 	}
 }

@@ -54,6 +54,33 @@ public sealed class JobHandlerTests
 		Assert.Contains("PerMinuteCronExceptionJobHandler", Assert.Single(failingLogger.Messages));
 	}
 
+	[Fact]
+	public void Jobs_Stop_When_The_Scheduler_Cancels_Them()
+	{
+		_context.CancellationToken.Returns(new CancellationToken(canceled: true));
+
+		AssertCanceled<AppCronSchedule.JobHandlers.PerSecondCronJobHandler>(logger => new(logger, TimeProvider.System));
+		AssertCanceled<AppDisallowConcurrentExecution.JobHandlers.PerSecondCronJobHandler>(logger => new(logger, TimeProvider.System));
+		AssertCanceled<AppDisallowConcurrentExecution.JobHandlers.PerSecondCronV2JobHandler>(logger => new(logger, TimeProvider.System));
+		AssertCanceled<AppOpenTelemetry.JobHandlers.PerSecondCronJobHandler>(logger => new(logger, TimeProvider.System));
+		AssertCanceled<AppSimpleSchedule.JobHandlers.PerSecondSimpleJobHandler>(logger => new(logger, TimeProvider.System));
+	}
+
+	/// <summary>The Sentry jobs report the failure instead of rethrowing, so a cancelled run completes at once.</summary>
+	[Fact]
+	public void AppSentry_Jobs_Stop_When_The_Scheduler_Cancels_Them()
+	{
+		_context.CancellationToken.Returns(new CancellationToken(canceled: true));
+
+		Assert.True(new AppSentry.JobHandlers.PerMinuteCronJobHandler(
+			new RecordingLogger<AppSentry.JobHandlers.PerMinuteCronJobHandler>(), TimeProvider.System).Execute(_context).IsCompletedSuccessfully);
+		Assert.True(new AppSentry.JobHandlers.PerMinuteCronExceptionJobHandler(
+			new RecordingLogger<AppSentry.JobHandlers.PerMinuteCronExceptionJobHandler>(), TimeProvider.System).Execute(_context).IsCompletedSuccessfully);
+	}
+
+	private void AssertCanceled<T>(Func<ILogger<T>, T> create) where T : IJob
+		=> Assert.True(create(new RecordingLogger<T>()).Execute(_context).IsCanceled);
+
 	/// <summary>The jobs simulate five seconds of work, which the test does not wait for.</summary>
 	private void AssertStarted<T>(Func<ILogger<T>, T> create) where T : IJob
 	{
