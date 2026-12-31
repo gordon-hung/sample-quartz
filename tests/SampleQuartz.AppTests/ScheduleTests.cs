@@ -38,7 +38,7 @@ public sealed class ScheduleTests
 	{
 		using var factory = new IsolatedAppFactory<AppSimpleSchedule.Controllers.InfoController>();
 
-		var trigger = Assert.IsAssignableFrom<ISimpleTrigger>(Assert.Single(await GetTriggersAsync(factory.Services)));
+		var trigger = Assert.IsType<ISimpleTrigger>(Assert.Single(await GetTriggersAsync(factory.Services)), exactMatch: false);
 
 		Assert.Equal("PerSecondSimpleJobHandler", trigger.Key.Name);
 		Assert.Equal(TimeSpan.FromSeconds(1), trigger.RepeatInterval);
