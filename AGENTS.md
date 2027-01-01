@@ -26,6 +26,7 @@ The README explains what this sample demonstrates, how it is organised and how t
   - `src/SampleQuartz.AppOpenTelemetry/SampleQuartz.AppOpenTelemetry.csproj` (web)
   - `src/SampleQuartz.AppSentry/SampleQuartz.AppSentry.csproj` (web)
   - `src/SampleQuartz.AppSimpleSchedule/SampleQuartz.AppSimpleSchedule.csproj` (web)
+  - `src/SampleQuartz.ServiceDefaults/SampleQuartz.ServiceDefaults.csproj` (library, Web API setup shared by the apps)
   - `tests/SampleQuartz.AppTests/SampleQuartz.AppTests.csproj` (tests)
 
 ## Build and test
@@ -43,6 +44,7 @@ CI runs on GitHub Actions: `.github/workflows/codecov.yml`, `.github/workflows/d
 ## Conventions
 
 - Follow the existing code style and `.editorconfig` (when present). Match the surrounding code before introducing new patterns.
+- Put setup that is identical in several apps in `SampleQuartz.ServiceDefaults`; keep the Quartz feature that a sample demonstrates in its own `Program.cs`.
 - Async methods end with `Async`; interfaces start with `I`; prefer constructor injection.
 - Tests use xUnit + NSubstitute. Do not introduce other test or mocking frameworks (NUnit, MSTest, Moq, FakeItEasy). Add or update tests together with behaviour changes.
 - **Quartz is pinned to 3.x.** Quartz 4 is not yet supported by the dashboard and OpenTelemetry integrations used here.

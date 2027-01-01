@@ -19,6 +19,8 @@ This repository contains one small ASP.NET Core app per Quartz.NET feature, host
 | `SampleQuartz.AppOpenTelemetry` | Tracing jobs with OpenTelemetry |
 | `SampleQuartz.AppSentry` | Reporting job exceptions to Sentry |
 
+Each app keeps the feature it demonstrates in its own `Program.cs`. The Web API plumbing that is the same in several apps (controllers, OpenAPI, `InfoController`) lives in `SampleQuartz.ServiceDefaults`, together with `AddCronJob`, a short form of the cron job registration that `SampleQuartz.AppCronSchedule` shows step by step.
+
 ## Features of Quartz.NET
 
 1. **Simple schedules and triggers** - run jobs daily, weekly, monthly, and so on.

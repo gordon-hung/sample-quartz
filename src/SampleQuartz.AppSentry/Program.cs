@@ -1,17 +1,13 @@
 ﻿using SampleQuartz.AppSentry.JobHandlers;
+using SampleQuartz.ServiceDefaults;
 using Quartz;
 using Serilog;
 using Serilog.Exceptions;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddControllers();
-
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-
-builder.Services.AddSingleton(TimeProvider.System);
+// Controllers, OpenAPI and the system clock shared by the sample apps
+builder.AddServiceDefaults();
 
 // Learn more about configuring OpenAPI at https://www.quartz-scheduler.net/documentation/quartz-3.x/quick-start.html
 builder.Services.AddQuartz(q =>
@@ -19,27 +15,8 @@ builder.Services.AddQuartz(q =>
 	q.UseSimpleTypeLoader();
 	q.UseInMemoryStore();
 
-	//建立 job
-	var jobPerSecondCronKey = new JobKey(nameof(PerMinuteCronJobHandler));
-	q.AddJob<PerMinuteCronJobHandler>(jobPerSecondCronKey);
-	//建立 trigger(規則) 來觸發 job
-	q.AddTrigger(t => t
-		.WithIdentity(nameof(PerMinuteCronJobHandler))
-		.ForJob(jobPerSecondCronKey)
-		.StartNow()
-		.WithCronSchedule("0 */1 * * * ?", x => x.InTimeZone(TimeZoneInfo.FindSystemTimeZoneById("Asia/Shanghai")))
-	);
-
-	//建立 job
-	var jobPerSecondCronExceptioKey = new JobKey(nameof(PerMinuteCronExceptionJobHandler));
-	q.AddJob<PerMinuteCronExceptionJobHandler>(jobPerSecondCronExceptioKey);
-	//建立 trigger(規則) 來觸發 job
-	q.AddTrigger(t => t
-		.WithIdentity(nameof(PerMinuteCronExceptionJobHandler))
-		.ForJob(jobPerSecondCronExceptioKey)
-		.StartNow()
-		.WithCronSchedule("0 */1 * * * ?", x => x.InTimeZone(TimeZoneInfo.FindSystemTimeZoneById("Asia/Shanghai")))
-	);
+	q.AddCronJob<PerMinuteCronJobHandler>("0 */1 * * * ?");
+	q.AddCronJob<PerMinuteCronExceptionJobHandler>("0 */1 * * * ?");
 });
 
 builder.Services.AddQuartzHostedService(options => options.WaitForJobsToComplete = true);

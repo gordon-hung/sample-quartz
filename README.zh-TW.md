@@ -19,6 +19,8 @@
 | `SampleQuartz.AppOpenTelemetry` | 以 OpenTelemetry 追蹤 Job |
 | `SampleQuartz.AppSentry` | 將 Job 例外回報至 Sentry |
 
+各應用程式要示範的功能保留在自己的 `Program.cs`。多個應用程式相同的 Web API 基礎設定（controller、OpenAPI、`InfoController`）放在 `SampleQuartz.ServiceDefaults`，其中的 `AddCronJob` 是 Cron Job 註冊的簡寫，完整步驟請看 `SampleQuartz.AppCronSchedule`。
+
 ## Quartz.NET 的功能
 
 1. **簡單的排程與觸發器（Triggers）**：設定任務每天、每週、每月等執行。

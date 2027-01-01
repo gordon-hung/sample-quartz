@@ -1,4 +1,5 @@
 ﻿using SampleQuartz.AppOpenTelemetry.JobHandlers;
+using SampleQuartz.ServiceDefaults;
 
 using OpenTelemetry;
 using OpenTelemetry.Exporter;
@@ -10,13 +11,8 @@ using Quartz;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddControllers();
-
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-
-builder.Services.AddSingleton(TimeProvider.System);
+// Controllers, OpenAPI and the system clock shared by the sample apps
+builder.AddServiceDefaults();
 
 // Learn more about configuring OpenAPI at https://www.quartz-scheduler.net/documentation/quartz-3.x/quick-start.html
 builder.Services.AddQuartz(q =>
@@ -24,16 +20,7 @@ builder.Services.AddQuartz(q =>
 	q.UseSimpleTypeLoader();
 	q.UseInMemoryStore();
 
-	//建立 job
-	var jobKey = new JobKey(nameof(PerSecondCronJobHandler));
-	q.AddJob<PerSecondCronJobHandler>(jobKey);
-	//建立 trigger(規則) 來觸發 job
-	q.AddTrigger(t => t
-		.WithIdentity(nameof(PerSecondCronJobHandler))
-		.ForJob(jobKey)
-		.StartNow()
-		.WithCronSchedule("*/1 * * * * ?", x => x.InTimeZone(TimeZoneInfo.FindSystemTimeZoneById("Asia/Shanghai")))
-	);
+	q.AddCronJob<PerSecondCronJobHandler>("*/1 * * * * ?");
 });
 
 builder.Services.AddQuartzHostedService(options => options.WaitForJobsToComplete = true);
@@ -64,16 +51,6 @@ builder.Services.AddOpenTelemetry()
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-	app.MapOpenApi();
-}
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
+app.UseServiceDefaults();
 
 await app.RunAsync().ConfigureAwait(false);

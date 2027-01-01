@@ -1,15 +1,11 @@
 ﻿using SampleQuartz.AppSimpleSchedule.JobHandlers;
+using SampleQuartz.ServiceDefaults;
 using Quartz;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddControllers();
-
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-
-builder.Services.AddSingleton(TimeProvider.System);
+// Controllers, OpenAPI and the system clock shared by the sample apps
+builder.AddServiceDefaults();
 
 // Learn more about configuring OpenAPI at https://www.quartz-scheduler.net/documentation/quartz-3.x/quick-start.html
 builder.Services.AddQuartz(q =>
@@ -27,16 +23,6 @@ builder.Services.AddQuartzHostedService(options => options.WaitForJobsToComplete
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-	app.MapOpenApi();
-}
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
+app.UseServiceDefaults();
 
 await app.RunAsync().ConfigureAwait(false);
